@@ -613,6 +613,284 @@ export type Database = {
         created_at: string;
         updated_at: string;
       }>;
+      notifications: TableDef<{
+        id: string;
+        user_id: string;
+        channel: string;
+        template_code: string;
+        title: string;
+        body: string;
+        status: string;
+        retry_count: number;
+        metadata: Json;
+        read_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      notification_preferences: TableDef<{
+        id: string;
+        user_id: string;
+        channel: string;
+        category: string;
+        enabled: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      return_requests: TableDef<{
+        id: string;
+        order_item_id: string;
+        user_id: string;
+        seller_id: string;
+        type: string;
+        reason: string;
+        photos: Json;
+        status: string;
+        pickup_at: string | null;
+        qc_result: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      refunds: TableDef<{
+        id: string;
+        order_id: string;
+        order_item_id: string | null;
+        payment_id: string;
+        return_request_id: string | null;
+        provider_refund_id: string | null;
+        amount_paise: number;
+        reason: string;
+        status: string;
+        initiated_by: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      ledger_entries: TableDef<{
+        id: string;
+        tx_group_id: string;
+        account_code: string;
+        entity_type: string;
+        entity_id: string | null;
+        debit_paise: number;
+        credit_paise: number;
+        order_id: string | null;
+        settlement_id: string | null;
+        memo: string;
+        created_at: string;
+      }>;
+      settlements: TableDef<{
+        id: string;
+        seller_id: string;
+        period_start: string;
+        period_end: string;
+        gross_paise: number;
+        commission_paise: number;
+        fees_paise: number;
+        fee_gst_paise: number;
+        tcs_paise: number;
+        return_deduction_paise: number;
+        net_payout_paise: number;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      payouts: TableDef<{
+        id: string;
+        settlement_id: string;
+        seller_id: string;
+        bank_account_id: string;
+        provider_transfer_id: string | null;
+        amount_paise: number;
+        status: string;
+        paid_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      cod_collections: TableDef<{
+        id: string;
+        shipment_id: string;
+        delivery_partner_id: string | null;
+        expected_paise: number;
+        collected_paise: number;
+        status: string;
+        deposited_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      reviews: TableDef<{
+        id: string;
+        order_item_id: string;
+        product_id: string;
+        user_id: string;
+        rating: number;
+        title: string;
+        body: string;
+        seller_reply: string | null;
+        seller_replied_at: string | null;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      tickets: TableDef<{
+        id: string;
+        ticket_no: string;
+        user_id: string;
+        order_id: string | null;
+        subject: string;
+        category: string;
+        status: string;
+        priority: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      ticket_messages: TableDef<{
+        id: string;
+        ticket_id: string;
+        sender_id: string;
+        body: string;
+        is_internal: boolean;
+        created_at: string;
+      }>;
+      grievances: TableDef<{
+        id: string;
+        complaint_no: string;
+        user_id: string;
+        order_id: string | null;
+        nch_reference: string | null;
+        subject: string;
+        details: string;
+        status: string;
+        ack_deadline_at: string;
+        resolution_deadline_at: string;
+        resolution_notes: string | null;
+        resolved_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      cms_pages: TableDef<{
+        id: string;
+        slug: string;
+        title: string;
+        body_markdown: string;
+        is_published: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      feature_flags: TableDef<{
+        key: string;
+        enabled: boolean;
+        description: string;
+        updated_at: string;
+      }>;
+      coin_ledger: TableDef<{
+        id: string;
+        user_id: string;
+        delta_coins: number;
+        reason: string;
+        ref_type: string | null;
+        ref_id: string | null;
+        expires_at: string | null;
+        created_at: string;
+      }>;
+      memberships: TableDef<{
+        id: string;
+        user_id: string;
+        plan_id: string;
+        status: string;
+        starts_at: string;
+        ends_at: string;
+        cancelled_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      membership_plans: TableDef<{
+        id: string;
+        name: string;
+        price_paise: number;
+        duration_days: number;
+        benefits: Json;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      ad_campaigns: TableDef<{
+        id: string;
+        seller_id: string;
+        listing_id: string;
+        name: string;
+        daily_budget_paise: number;
+        cpc_bid_paise: number;
+        spent_paise: number;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      delivery_partners: TableDef<{
+        id: string;
+        user_id: string;
+        vehicle_type: string;
+        vehicle_number: string;
+        hub_city: string;
+        is_available: boolean;
+        earnings_paise: number;
+        created_at: string;
+        updated_at: string;
+      }>;
+      delivery_assignments: TableDef<{
+        id: string;
+        shipment_id: string;
+        partner_id: string;
+        type: string;
+        status: string;
+        pod_photo_path: string | null;
+        failure_reason: string | null;
+        fee_paise: number;
+        completed_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      hubs: TableDef<{
+        id: string;
+        code: string;
+        name: string;
+        city: string;
+        state_code: string;
+        pincode: string;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      hub_scans: TableDef<{
+        id: string;
+        hub_id: string;
+        shipment_id: string;
+        scanned_by: string;
+        scan_type: string;
+        bag_code: string | null;
+        notes: string | null;
+        created_at: string;
+      }>;
+      dark_stores: TableDef<{
+        id: string;
+        code: string;
+        name: string;
+        city: string;
+        pincode: string;
+        lat: number;
+        lng: number;
+        service_radius_km: number;
+        eta_minutes: number;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      dark_store_inventory: TableDef<{
+        id: string;
+        dark_store_id: string;
+        listing_id: string;
+        on_hand: number;
+        created_at: string;
+        updated_at: string;
+      }>;
     };
     Views: Record<string, never>;
     Functions: {
@@ -697,6 +975,47 @@ export type Database = {
           p_payload?: Json;
         };
         Returns: Json;
+      };
+      advance_shipment_status: {
+        Args: {
+          p_shipment_id: string;
+          p_to_status: string;
+          p_courier?: string | null;
+          p_awb?: string | null;
+          p_otp?: string | null;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
+      cancel_order_item: {
+        Args: { p_order_item_id: string; p_reason: string };
+        Returns: Json;
+      };
+      request_return: {
+        Args: {
+          p_order_item_id: string;
+          p_type: string;
+          p_reason: string;
+          p_photos?: Json;
+        };
+        Returns: string;
+      };
+      create_refund: {
+        Args: {
+          p_order_id: string;
+          p_order_item_id: string | null;
+          p_amount_paise: number;
+          p_reason: string;
+        };
+        Returns: string;
+      };
+      generate_settlement: {
+        Args: { p_seller_id: string; p_period_end?: string };
+        Returns: string;
+      };
+      redeem_coins: {
+        Args: { p_coins: number; p_order_id: string };
+        Returns: number;
       };
     };
     Enums: {

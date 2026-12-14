@@ -1,4 +1,10 @@
-import { ArrowRight, ReceiptText, ShieldCheck, Store, Truck } from "lucide-react";
+import {
+  ArrowRight,
+  ReceiptText,
+  ShieldCheck,
+  Store,
+  Truck,
+} from "lucide-react";
 import Link from "next/link";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { ProductCard } from "@/components/shared/ProductCard";
@@ -35,7 +41,9 @@ const platformPillars = [
 
 export default async function HomePage() {
   let categories: { id: string; name: string; slug: string }[] = [];
-  let featuredProducts: Awaited<ReturnType<typeof getCachedHomeCatalog>>["featuredProducts"] = [];
+  let featuredProducts: Awaited<
+    ReturnType<typeof getCachedHomeCatalog>
+  >["featuredProducts"] = [];
 
   try {
     const data = await getCachedHomeCatalog();
@@ -48,7 +56,7 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8">
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-secondary p-6 text-secondary-fg sm:p-10">
+      <section className="border-border bg-secondary text-secondary-fg relative overflow-hidden rounded-2xl border p-6 sm:p-10">
         <div className="max-w-2xl space-y-4">
           <Badge variant="primary" className="bg-primary text-primary-fg">
             Made for India
@@ -63,7 +71,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/search"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
+              className="bg-primary text-primary-fg hover:bg-primary-hover inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold"
             >
               <span>Browse Marketplace</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +88,7 @@ export default async function HomePage() {
 
       {categories.length > 0 ? (
         <section aria-labelledby="categories-heading" className="space-y-4">
-          <h2 id="categories-heading" className="text-xl font-bold text-fg">
+          <h2 id="categories-heading" className="text-fg text-xl font-bold">
             Shop by Category
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
@@ -88,7 +96,7 @@ export default async function HomePage() {
               <Link
                 key={cat.id}
                 href={`/c/${cat.slug}`}
-                className="flex min-h-16 flex-col items-center justify-center rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-fg transition-colors hover:border-primary hover:text-primary"
+                className="border-border bg-surface text-fg hover:border-primary hover:text-primary flex min-h-16 flex-col items-center justify-center rounded-xl border p-3 text-center text-xs font-semibold transition-colors"
               >
                 {cat.name}
               </Link>
@@ -99,12 +107,12 @@ export default async function HomePage() {
 
       <section aria-labelledby="featured-heading" className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 id="featured-heading" className="text-xl font-bold text-fg">
+          <h2 id="featured-heading" className="text-fg text-xl font-bold">
             Featured Marketplace Picks
           </h2>
           <Link
             href="/search"
-            className="inline-flex min-h-7 items-center px-1 text-xs font-semibold text-primary hover:underline"
+            className="text-primary inline-flex min-h-7 items-center px-1 text-xs font-semibold hover:underline"
           >
             View All
           </Link>
@@ -117,7 +125,7 @@ export default async function HomePage() {
             action={
               <Link
                 href="/seller/onboarding"
-                className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+                className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-4 text-xs font-semibold"
               >
                 Onboard a Seller
               </Link>
@@ -150,12 +158,12 @@ export default async function HomePage() {
 
       <section aria-labelledby="pillars-heading" className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 id="pillars-heading" className="text-xl font-bold text-fg">
+          <h2 id="pillars-heading" className="text-fg text-xl font-bold">
             Built on Trust &amp; Transparency
           </h2>
           <Link
             href="/api/health"
-            className="inline-flex min-h-7 items-center px-1 text-xs font-semibold text-primary hover:underline"
+            className="text-primary inline-flex min-h-7 items-center px-1 text-xs font-semibold hover:underline"
           >
             System Health
           </Link>
@@ -166,11 +174,11 @@ export default async function HomePage() {
             const Icon = pillar.icon;
             return (
               <Card key={pillar.title} className="space-y-2.5 p-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                <div className="bg-primary/12 text-primary flex h-10 w-10 items-center justify-center rounded-lg">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-sm font-bold text-fg">{pillar.title}</h3>
-                <p className="text-xs leading-relaxed text-fg-muted">
+                <h3 className="text-fg text-sm font-bold">{pillar.title}</h3>
+                <p className="text-fg-muted text-xs leading-relaxed">
                   {pillar.description}
                 </p>
               </Card>

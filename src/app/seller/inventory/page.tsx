@@ -32,10 +32,7 @@ async function SellerInventoryContent() {
   const skuMap = new Map((listings ?? []).map((l) => [l.id, l.sku]));
 
   const { data: invRows } = listingIds.length
-    ? await supabase
-        .from("inventory")
-        .select("*")
-        .in("listing_id", listingIds)
+    ? await supabase.from("inventory").select("*").in("listing_id", listingIds)
     : { data: [] };
 
   if (!invRows || invRows.length === 0) {
@@ -49,7 +46,7 @@ async function SellerInventoryContent() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-fg">Warehouse Inventory</h1>
+      <h1 className="text-fg text-xl font-bold">Warehouse Inventory</h1>
       {invRows.map((row) => (
         <InventoryAdjustRow
           key={row.id}
@@ -66,7 +63,9 @@ async function SellerInventoryContent() {
 
 export default function SellerInventoryPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <SellerInventoryContent />
     </Suspense>
   );

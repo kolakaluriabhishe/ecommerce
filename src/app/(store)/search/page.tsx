@@ -14,8 +14,7 @@ async function SearchResults({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const getStr = (k: string) =>
-    typeof sp[k] === "string" ? sp[k] : undefined;
+  const getStr = (k: string) => (typeof sp[k] === "string" ? sp[k] : undefined);
 
   const page = Math.max(1, Number(getStr("page") ?? "1") || 1);
   const sort =
@@ -48,18 +47,15 @@ async function SearchResults({
 
   return (
     <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[260px_1fr]">
-      <FilterSidebar
-        categories={facets.categories}
-        brands={facets.brands}
-      />
+      <FilterSidebar categories={facets.categories} brands={facets.brands} />
 
       <div className="space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-bold text-fg">
+            <h1 className="text-fg text-2xl font-bold">
               {queryText ? `Results for "${queryText}"` : "Browse Marketplace"}
             </h1>
-            <p className="text-xs text-fg-muted">
+            <p className="text-fg-muted text-xs">
               {total.toLocaleString("en-IN")} product(s) found •{" "}
               <Link
                 href="/pages/ranking-factors"
@@ -78,7 +74,7 @@ async function SearchResults({
             action={
               <Link
                 href="/search"
-                className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+                className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-4 text-xs font-semibold"
               >
                 Clear All Filters
               </Link>
@@ -109,7 +105,7 @@ async function SearchResults({
             </div>
 
             {totalPages > 1 ? (
-              <div className="flex items-center justify-between border-t border-border pt-4 text-xs">
+              <div className="border-border flex items-center justify-between border-t pt-4 text-xs">
                 <span>
                   Page {page} of {totalPages}
                 </span>
@@ -117,7 +113,7 @@ async function SearchResults({
                   {page > 1 ? (
                     <Link
                       href={`/search?page=${page - 1}`}
-                      className="rounded-lg border border-border px-3 py-1.5 font-semibold hover:bg-surface-muted"
+                      className="border-border hover:bg-surface-muted rounded-lg border px-3 py-1.5 font-semibold"
                     >
                       Previous
                     </Link>
@@ -125,7 +121,7 @@ async function SearchResults({
                   {page < totalPages ? (
                     <Link
                       href={`/search?page=${page + 1}`}
-                      className="rounded-lg border border-border px-3 py-1.5 font-semibold hover:bg-surface-muted"
+                      className="border-border hover:bg-surface-muted rounded-lg border px-3 py-1.5 font-semibold"
                     >
                       Next
                     </Link>
@@ -146,7 +142,11 @@ export default function SearchPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl p-8">Loading catalogue...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl p-8">Loading catalogue...</div>
+      }
+    >
       <SearchResults searchParams={searchParams} />
     </Suspense>
   );

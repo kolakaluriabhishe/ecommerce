@@ -34,12 +34,12 @@ async function CheckoutSuccessContent({
   return (
     <Card className="mx-auto max-w-2xl space-y-5 p-6">
       <div className="flex items-center gap-3">
-        <CheckCircle2 className="h-8 w-8 text-success" aria-hidden="true" />
+        <CheckCircle2 className="text-success h-8 w-8" aria-hidden="true" />
         <div>
-          <h1 className="text-2xl font-bold text-fg">
+          <h1 className="text-fg text-2xl font-bold">
             Order Confirmed — {order.order_no}
           </h1>
-          <p className="text-xs text-fg-muted">
+          <p className="text-fg-muted text-xs">
             Method: {order.payment_method.toUpperCase()} • Total:{" "}
             <span className="font-mono font-bold">
               {formatPaise(order.grand_total_paise)}
@@ -48,14 +48,14 @@ async function CheckoutSuccessContent({
         </div>
       </div>
 
-      <div className="space-y-2 border-t border-border pt-4">
-        <h2 className="text-sm font-bold text-fg">
+      <div className="border-border space-y-2 border-t pt-4">
+        <h2 className="text-fg text-sm font-bold">
           Shipments &amp; GST Invoices ({shipments?.length ?? 0})
         </h2>
         {(shipments ?? []).map((s, idx) => (
           <div
             key={s.id}
-            className="flex items-center justify-between rounded-lg border border-border p-3 text-xs"
+            className="border-border flex items-center justify-between rounded-lg border p-3 text-xs"
           >
             <div>
               <span className="font-semibold">Shipment #{idx + 1}</span>{" "}
@@ -65,7 +65,7 @@ async function CheckoutSuccessContent({
               href={`/api/invoices/${s.id}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+              className="text-primary inline-flex items-center gap-1 font-semibold hover:underline"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               Download GST Invoice
@@ -77,13 +77,13 @@ async function CheckoutSuccessContent({
       <div className="flex gap-3">
         <Link
           href={`/account/orders/${order.id}`}
-          className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+          className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-4 text-xs font-semibold"
         >
           Track Order
         </Link>
         <Link
           href="/"
-          className="inline-flex h-10 items-center rounded-lg border border-border px-4 text-xs font-semibold text-fg"
+          className="border-border text-fg inline-flex h-10 items-center rounded-lg border px-4 text-xs font-semibold"
         >
           Continue Shopping
         </Link>
@@ -99,7 +99,11 @@ export default function CheckoutSuccessPage({
 }) {
   return (
     <div className="px-4 py-10">
-      <Suspense fallback={<div className="mx-auto h-64 max-w-2xl animate-pulse rounded-xl bg-surface" />}>
+      <Suspense
+        fallback={
+          <div className="bg-surface mx-auto h-64 max-w-2xl animate-pulse rounded-xl" />
+        }
+      >
         <CheckoutSuccessContent params={params} />
       </Suspense>
     </div>

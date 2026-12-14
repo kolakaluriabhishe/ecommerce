@@ -24,7 +24,7 @@ async function SellerDashboardContent() {
         action={
           <Link
             href="/seller/onboarding"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
+            className="bg-primary text-primary-fg hover:bg-primary-hover inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Start Seller KYC Onboarding
           </Link>
@@ -42,13 +42,15 @@ async function SellerDashboardContent() {
     <div className="space-y-6">
       <Card className="flex flex-wrap items-center justify-between gap-4 p-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-fg">{seller.display_name}</h1>
-          <p className="text-xs text-fg-muted">
+          <h1 className="text-fg text-2xl font-bold">{seller.display_name}</h1>
+          <p className="text-fg-muted text-xs">
             {seller.legal_name} • GSTIN: {seller.gstin ?? "Pending"}
           </p>
         </div>
         <div className="flex gap-2">
-          <Badge variant={seller.kyc_status === "verified" ? "success" : "warning"}>
+          <Badge
+            variant={seller.kyc_status === "verified" ? "success" : "warning"}
+          >
             KYC: {seller.kyc_status}
           </Badge>
           <Badge variant={seller.status === "active" ? "success" : "default"}>
@@ -59,25 +61,25 @@ async function SellerDashboardContent() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card className="p-5">
-          <p className="text-xs font-semibold text-fg-muted">Total Listings</p>
-          <p className="mt-1 text-2xl font-extrabold text-fg">
+          <p className="text-fg-muted text-xs font-semibold">Total Listings</p>
+          <p className="text-fg mt-1 text-2xl font-extrabold">
             {listingCount ?? 0}
           </p>
         </Card>
         <Card className="p-5">
-          <p className="text-xs font-semibold text-fg-muted">Catalogue</p>
+          <p className="text-fg-muted text-xs font-semibold">Catalogue</p>
           <Link
             href="/seller/catalog/new"
-            className="mt-2 inline-flex min-h-7 items-center text-sm font-semibold text-primary hover:underline"
+            className="text-primary mt-2 inline-flex min-h-7 items-center text-sm font-semibold hover:underline"
           >
             + Add New Listing
           </Link>
         </Card>
         <Card className="p-5">
-          <p className="text-xs font-semibold text-fg-muted">Inventory</p>
+          <p className="text-fg-muted text-xs font-semibold">Inventory</p>
           <Link
             href="/seller/inventory"
-            className="mt-2 inline-flex min-h-7 items-center text-sm font-semibold text-primary hover:underline"
+            className="text-primary mt-2 inline-flex min-h-7 items-center text-sm font-semibold hover:underline"
           >
             Manage Stock
           </Link>
@@ -89,7 +91,9 @@ async function SellerDashboardContent() {
 
 export default function SellerDashboardPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <SellerDashboardContent />
     </Suspense>
   );

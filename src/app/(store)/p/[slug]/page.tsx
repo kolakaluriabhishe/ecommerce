@@ -106,7 +106,7 @@ async function ProductDetailContent({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="text-xs text-fg-muted">
+      <nav aria-label="Breadcrumb" className="text-fg-muted text-xs">
         <Link href="/" className="hover:text-primary">
           Home
         </Link>{" "}
@@ -118,12 +118,12 @@ async function ProductDetailContent({
             </Link>{" "}
           </>
         ) : null}
-        / <span className="font-semibold text-fg">{product.title}</span>
+        / <span className="text-fg font-semibold">{product.title}</span>
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-3">
-          <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface-muted">
+          <div className="border-border bg-surface-muted relative aspect-square overflow-hidden rounded-2xl border">
             {media[0]?.path ? (
               <Image
                 src={media[0].path}
@@ -133,7 +133,7 @@ async function ProductDetailContent({
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-sm text-fg-muted">
+              <div className="text-fg-muted flex h-full items-center justify-center text-sm">
                 Product gallery ready
               </div>
             )}
@@ -143,7 +143,7 @@ async function ProductDetailContent({
               {media.slice(0, 5).map((m) => (
                 <div
                   key={m.id}
-                  className="relative aspect-square overflow-hidden rounded-lg border border-border bg-surface-muted"
+                  className="border-border bg-surface-muted relative aspect-square overflow-hidden rounded-lg border"
                 >
                   <Image
                     src={m.path}
@@ -163,7 +163,7 @@ async function ProductDetailContent({
               {brand ? <Badge variant="primary">{brand.name}</Badge> : null}
               <Badge>Origin: {product.country_of_origin}</Badge>
             </div>
-            <h1 className="text-2xl font-extrabold text-fg sm:text-3xl">
+            <h1 className="text-fg text-2xl font-extrabold sm:text-3xl">
               {product.title}
             </h1>
             {product.rating_count > 0 ? (
@@ -191,7 +191,7 @@ async function ProductDetailContent({
               />
             </>
           ) : (
-            <p className="text-sm font-semibold text-danger">
+            <p className="text-danger text-sm font-semibold">
               Currently unavailable
             </p>
           )}
@@ -199,12 +199,12 @@ async function ProductDetailContent({
           <PincodeChecker />
 
           <Card className="space-y-2 p-4 text-xs">
-            <h2 className="font-bold text-fg">
+            <h2 className="text-fg font-bold">
               Statutory &amp; Seller Disclosure
             </h2>
             <p className="text-fg-muted">
               Country of Origin:{" "}
-              <span className="font-semibold text-fg">
+              <span className="text-fg font-semibold">
                 {product.country_of_origin}
               </span>
             </p>
@@ -218,7 +218,7 @@ async function ProductDetailContent({
                 Sold by:{" "}
                 <Link
                   href={`/s/${primarySeller.slug}`}
-                  className="font-semibold text-primary hover:underline"
+                  className="text-primary font-semibold hover:underline"
                 >
                   {primarySeller.display_name}
                 </Link>{" "}
@@ -237,10 +237,10 @@ async function ProductDetailContent({
 
           {listings.length > 1 ? (
             <Card className="space-y-2 p-4 text-xs">
-              <h2 className="font-bold text-fg">
+              <h2 className="text-fg font-bold">
                 Other Sellers ({listings.length - 1})
               </h2>
-              <ul className="divide-y divide-border">
+              <ul className="divide-border divide-y">
                 {listings.slice(1).map((l) => {
                   const sp = sellerMap.get(l.seller_id);
                   return (
@@ -260,9 +260,10 @@ async function ProductDetailContent({
           ) : null}
 
           <div className="space-y-2">
-            <h2 className="text-sm font-bold text-fg">Description</h2>
-            <p className="text-sm leading-relaxed text-fg-muted">
-              {product.description || "Detailed specifications provided by the seller."}
+            <h2 className="text-fg text-sm font-bold">Description</h2>
+            <p className="text-fg-muted text-sm leading-relaxed">
+              {product.description ||
+                "Detailed specifications provided by the seller."}
             </p>
           </div>
         </div>
@@ -270,7 +271,7 @@ async function ProductDetailContent({
 
       {similar.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-fg">Similar Products</h2>
+          <h2 className="text-fg text-xl font-bold">Similar Products</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {similar.map((item) => (
               <ProductCard
@@ -304,7 +305,9 @@ export default function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl p-8">Loading product...</div>}>
+    <Suspense
+      fallback={<div className="mx-auto max-w-7xl p-8">Loading product...</div>}
+    >
       <ProductDetailContent params={params} />
     </Suspense>
   );

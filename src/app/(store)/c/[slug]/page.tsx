@@ -22,8 +22,7 @@ async function CategoryContent({
   ]);
 
   const category = facets.categories.find((c) => c.slug === slug);
-  const getStr = (k: string) =>
-    typeof sp[k] === "string" ? sp[k] : undefined;
+  const getStr = (k: string) => (typeof sp[k] === "string" ? sp[k] : undefined);
 
   const { items, total } = await searchCatalogProducts({
     category: slug,
@@ -50,13 +49,16 @@ async function CategoryContent({
         hideCategorySelect
       />
       <div className="space-y-4">
-        <nav aria-label="Breadcrumb" className="text-xs text-fg-muted">
+        <nav aria-label="Breadcrumb" className="text-fg-muted text-xs">
           <Link href="/" className="hover:text-primary">
             Home
           </Link>{" "}
-          / <span className="font-semibold text-fg">{category?.name ?? slug}</span>
+          /{" "}
+          <span className="text-fg font-semibold">
+            {category?.name ?? slug}
+          </span>
         </nav>
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-fg text-2xl font-bold">
           {category?.name ?? slug} ({total})
         </h1>
         {items.length === 0 ? (
@@ -100,7 +102,11 @@ export default function CategoryPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-7xl p-8">Loading category...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl p-8">Loading category...</div>
+      }
+    >
       <CategoryContent params={params} searchParams={searchParams} />
     </Suspense>
   );

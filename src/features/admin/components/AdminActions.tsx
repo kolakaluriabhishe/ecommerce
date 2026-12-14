@@ -13,10 +13,10 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
 export function SellerReviewControls({ sellerId }: { sellerId: string }) {
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
-    reviewSellerKycAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(reviewSellerKycAction, null);
 
   return (
     <form action={action} className="flex flex-wrap items-center gap-2">
@@ -25,7 +25,7 @@ export function SellerReviewControls({ sellerId }: { sellerId: string }) {
         name="kycStatus"
         defaultValue="verified"
         aria-label="KYC Decision"
-        className="h-9 rounded-lg border border-border bg-surface px-2 text-xs text-fg"
+        className="border-border bg-surface text-fg h-9 rounded-lg border px-2 text-xs"
       >
         <option value="verified">Verify KYC</option>
         <option value="rejected">Reject KYC</option>
@@ -34,7 +34,7 @@ export function SellerReviewControls({ sellerId }: { sellerId: string }) {
         name="status"
         defaultValue="active"
         aria-label="Seller Account Status"
-        className="h-9 rounded-lg border border-border bg-surface px-2 text-xs text-fg"
+        className="border-border bg-surface text-fg h-9 rounded-lg border px-2 text-xs"
       >
         <option value="active">Activate</option>
         <option value="suspended">Suspend</option>
@@ -59,10 +59,10 @@ export function SellerReviewControls({ sellerId }: { sellerId: string }) {
 }
 
 export function ListingModerateControls({ listingId }: { listingId: string }) {
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
-    moderateListingAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(moderateListingAction, null);
 
   return (
     <form action={action} className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export function ListingModerateControls({ listingId }: { listingId: string }) {
         name="listingStatus"
         defaultValue="active"
         aria-label="Listing status"
-        className="h-9 rounded-lg border border-border bg-surface px-2 text-xs text-fg"
+        className="border-border bg-surface text-fg h-9 rounded-lg border px-2 text-xs"
       >
         <option value="active">Approve Listing</option>
         <option value="rejected">Reject Listing</option>
@@ -81,7 +81,7 @@ export function ListingModerateControls({ listingId }: { listingId: string }) {
         name="productStatus"
         defaultValue="approved"
         aria-label="Product status"
-        className="h-9 rounded-lg border border-border bg-surface px-2 text-xs text-fg"
+        className="border-border bg-surface text-fg h-9 rounded-lg border px-2 text-xs"
       >
         <option value="approved">Approve Product</option>
         <option value="rejected">Reject Product</option>
@@ -118,9 +118,13 @@ export function CreateCategoryBrandForms() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Card className="space-y-3 p-5">
-        <h2 className="text-base font-bold text-fg">Add Category</h2>
+        <h2 className="text-fg text-base font-bold">Add Category</h2>
         <form action={catAction} className="space-y-3">
-          <Input name="name" placeholder="Category name (e.g. Electronics)" required />
+          <Input
+            name="name"
+            placeholder="Category name (e.g. Electronics)"
+            required
+          />
           <Input name="slug" placeholder="slug (e.g. electronics)" required />
           <Button type="submit" size="sm" disabled={catPending}>
             {catPending ? "Creating..." : "Create Category"}
@@ -138,7 +142,7 @@ export function CreateCategoryBrandForms() {
       </Card>
 
       <Card className="space-y-3 p-5">
-        <h2 className="text-base font-bold text-fg">Add Brand</h2>
+        <h2 className="text-fg text-base font-bold">Add Brand</h2>
         <form action={brandAction} className="space-y-3">
           <Input name="name" placeholder="Brand name" required />
           <Input name="slug" placeholder="slug" required />

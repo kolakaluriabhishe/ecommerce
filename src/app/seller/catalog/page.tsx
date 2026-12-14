@@ -33,7 +33,7 @@ async function SellerCatalogContent({
         action={
           <Link
             href="/seller/onboarding"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Complete KYC
           </Link>
@@ -57,7 +57,7 @@ async function SellerCatalogContent({
         action={
           <Link
             href="/seller/catalog/new"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Create Listing
           </Link>
@@ -69,19 +69,19 @@ async function SellerCatalogContent({
   return (
     <Card className="space-y-4 p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold text-fg">
+        <h1 className="text-fg text-xl font-bold">
           Seller Listings ({count ?? listings.length})
         </h1>
         <Link
           href="/seller/catalog/new"
-          className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+          className="bg-primary text-primary-fg inline-flex h-9 items-center rounded-lg px-4 text-xs font-semibold"
         >
           + Add Listing
         </Link>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border text-xs uppercase text-fg-muted">
+          <thead className="border-border text-fg-muted border-b text-xs uppercase">
             <tr>
               <th className="py-2 pr-4">SKU</th>
               <th className="py-2 pr-4">Price</th>
@@ -90,7 +90,7 @@ async function SellerCatalogContent({
               <th className="py-2">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-border divide-y">
             {listings.map((item) => (
               <tr key={item.id}>
                 <td className="py-2.5 pr-4 font-mono text-xs font-bold">
@@ -99,14 +99,16 @@ async function SellerCatalogContent({
                 <td className="py-2.5 pr-4 font-mono">
                   {formatPaise(item.price_paise)}
                 </td>
-                <td className="py-2.5 pr-4 font-mono text-fg-muted">
+                <td className="text-fg-muted py-2.5 pr-4 font-mono">
                   {formatPaise(item.mrp_paise)}
                 </td>
                 <td className="py-2.5 pr-4 text-xs">
                   {item.hsn} ({item.gst_rate_bps / 100}%)
                 </td>
                 <td className="py-2.5">
-                  <Badge variant={item.status === "active" ? "success" : "warning"}>
+                  <Badge
+                    variant={item.status === "active" ? "success" : "warning"}
+                  >
                     {item.status}
                   </Badge>
                 </td>
@@ -125,7 +127,9 @@ export default function SellerCatalogPage({
   searchParams: Promise<{ page?: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <SellerCatalogContent searchParams={searchParams} />
     </Suspense>
   );

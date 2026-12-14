@@ -18,9 +18,7 @@ async function AdminSettingsContent() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-fg">
-        Immutable Audit Log Viewer
-      </h1>
+      <h1 className="text-fg text-xl font-bold">Immutable Audit Log Viewer</h1>
       {!logs || logs.length === 0 ? (
         <EmptyState
           title="No audit events yet"
@@ -29,7 +27,7 @@ async function AdminSettingsContent() {
       ) : (
         <Card className="overflow-x-auto p-4">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-border uppercase text-fg-muted">
+            <thead className="border-border text-fg-muted border-b uppercase">
               <tr>
                 <th className="py-2 pr-3">Time (IST)</th>
                 <th className="py-2 pr-3">Action</th>
@@ -37,10 +35,10 @@ async function AdminSettingsContent() {
                 <th className="py-2">Reason</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-border divide-y">
               {logs.map((log) => (
                 <tr key={log.id}>
-                  <td className="py-2 pr-3 whitespace-nowrap text-fg-muted">
+                  <td className="text-fg-muted py-2 pr-3 whitespace-nowrap">
                     {formatIstDateTime(log.created_at)}
                   </td>
                   <td className="py-2 pr-3">
@@ -49,7 +47,7 @@ async function AdminSettingsContent() {
                   <td className="py-2 pr-3 font-mono">
                     {log.entity_type}:{log.entity_id ?? "—"}
                   </td>
-                  <td className="py-2 text-fg-muted">{log.reason ?? "—"}</td>
+                  <td className="text-fg-muted py-2">{log.reason ?? "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -62,7 +60,9 @@ async function AdminSettingsContent() {
 
 export default function AdminSettingsPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <AdminSettingsContent />
     </Suspense>
   );

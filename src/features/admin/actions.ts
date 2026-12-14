@@ -30,7 +30,8 @@ export async function reviewSellerKycAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid seller review input.",
+      message:
+        parsed.error.issues[0]?.message ?? "Invalid seller review input.",
     };
   }
 

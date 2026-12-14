@@ -9,7 +9,9 @@ async function OnboardingContent() {
 
 export default function SellerOnboardingPage() {
   return (
-    <Suspense fallback={<div className="h-80 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-80 animate-pulse rounded-xl" />}
+    >
       <OnboardingContent />
     </Suspense>
   );

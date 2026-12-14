@@ -22,7 +22,7 @@ async function AdminCatalogContent() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-fg">
+      <h1 className="text-fg text-xl font-bold">
         Catalog &amp; Listing Moderation
       </h1>
       <CreateCategoryBrandForms />
@@ -38,7 +38,7 @@ async function AdminCatalogContent() {
             <Card key={l.id} className="space-y-3 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-0.5 text-xs">
-                  <p className="font-mono text-sm font-bold text-fg">{l.sku}</p>
+                  <p className="text-fg font-mono text-sm font-bold">{l.sku}</p>
                   <p className="text-fg-muted">
                     Price: {formatPaise(l.price_paise)} / MRP:{" "}
                     {formatPaise(l.mrp_paise)} • HSN: {l.hsn}
@@ -59,7 +59,9 @@ async function AdminCatalogContent() {
 
 export default function AdminCatalogPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <AdminCatalogContent />
     </Suspense>
   );

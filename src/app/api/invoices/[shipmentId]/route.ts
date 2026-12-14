@@ -25,18 +25,16 @@ export async function GET(
     return NextResponse.json({ error: "Shipment not found" }, { status: 404 });
   }
 
-  const [{ data: order }, { data: items }, { data: seller }] = await Promise.all([
-    supabase.from("orders").select("*").eq("id", shipment.order_id).single(),
-    supabase
-      .from("order_items")
-      .select("*")
-      .eq("shipment_id", shipment.id),
-    supabase
-      .from("seller_public_profiles")
-      .select("*")
-      .eq("seller_id", shipment.seller_id)
-      .maybeSingle(),
-  ]);
+  const [{ data: order }, { data: items }, { data: seller }] =
+    await Promise.all([
+      supabase.from("orders").select("*").eq("id", shipment.order_id).single(),
+      supabase.from("order_items").select("*").eq("shipment_id", shipment.id),
+      supabase
+        .from("seller_public_profiles")
+        .select("*")
+        .eq("seller_id", shipment.seller_id)
+        .maybeSingle(),
+    ]);
 
   if (!order || !items) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });

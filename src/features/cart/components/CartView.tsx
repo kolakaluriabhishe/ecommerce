@@ -89,7 +89,7 @@ export function CartView({
         action={
           <Link
             href="/search"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Start Shopping
           </Link>
@@ -101,7 +101,7 @@ export function CartView({
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold text-fg">
+        <h1 className="text-fg text-2xl font-bold">
           Shopping Cart ({activeItems.length})
         </h1>
 
@@ -113,11 +113,11 @@ export function CartView({
             <div className="space-y-1">
               <Link
                 href={`/p/${item.slug}`}
-                className="text-sm font-bold text-fg hover:text-primary"
+                className="text-fg hover:text-primary text-sm font-bold"
               >
                 {item.title}
               </Link>
-              <p className="text-xs text-fg-muted">
+              <p className="text-fg-muted text-xs">
                 Seller: {item.seller_name} • SKU: {item.sku}
               </p>
               {item.available_stock < item.qty ? (
@@ -128,7 +128,7 @@ export function CartView({
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex items-center rounded-lg border border-border">
+              <div className="border-border flex items-center rounded-lg border">
                 <Button
                   size="icon"
                   variant="ghost"
@@ -152,7 +152,7 @@ export function CartView({
                 </Button>
               </div>
 
-              <div className="text-right font-mono text-sm font-bold text-fg">
+              <div className="text-fg text-right font-mono text-sm font-bold">
                 {formatPaise(item.line_total_paise)}
               </div>
 
@@ -179,7 +179,7 @@ export function CartView({
                     : removeGuestItem(item.listing_id)
                 }
               >
-                <Trash2 className="h-4 w-4 text-danger" />
+                <Trash2 className="text-danger h-4 w-4" />
               </Button>
             </div>
           </Card>
@@ -187,7 +187,7 @@ export function CartView({
       </div>
 
       <Card className="h-fit space-y-4 p-5">
-        <h2 className="text-lg font-bold text-fg">Price Summary</h2>
+        <h2 className="text-fg text-lg font-bold">Price Summary</h2>
         <div className="flex gap-2">
           <Input
             value={couponInput}
@@ -203,24 +203,24 @@ export function CartView({
           </Button>
         </div>
         {quote?.coupon_error ? (
-          <p className="text-xs text-danger">{quote.coupon_error}</p>
+          <p className="text-danger text-xs">{quote.coupon_error}</p>
         ) : null}
 
-        <dl className="space-y-2 border-t border-border pt-3 text-xs">
+        <dl className="border-border space-y-2 border-t pt-3 text-xs">
           <div className="flex justify-between">
             <dt className="text-fg-muted">Total MRP</dt>
             <dd className="font-mono">
               {formatPaise(quote?.mrp_total_paise ?? 0)}
             </dd>
           </div>
-          <div className="flex justify-between text-success">
+          <div className="text-success flex justify-between">
             <dt>Seller Discount</dt>
             <dd className="font-mono">
               −{formatPaise(quote?.seller_discount_paise ?? 0)}
             </dd>
           </div>
           {(quote?.coupon_discount_paise ?? 0) > 0 ? (
-            <div className="flex justify-between text-success">
+            <div className="text-success flex justify-between">
               <dt>Coupon Discount</dt>
               <dd className="font-mono">
                 −{formatPaise(quote?.coupon_discount_paise ?? 0)}
@@ -235,7 +235,7 @@ export function CartView({
                 : formatPaise(quote?.delivery_fee_paise ?? 0)}
             </dd>
           </div>
-          <div className="flex justify-between border-t border-border pt-2 text-sm font-extrabold text-fg">
+          <div className="border-border text-fg flex justify-between border-t pt-2 text-sm font-extrabold">
             <dt>Total Payable (incl. GST)</dt>
             <dd className="font-mono">
               {formatPaise(quote?.grand_total_paise ?? 0)}
@@ -245,7 +245,7 @@ export function CartView({
 
         <Link
           href={isAuthenticated ? "/checkout" : "/login?next=%2Fcheckout"}
-          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
+          className="bg-primary text-primary-fg hover:bg-primary-hover inline-flex h-11 w-full items-center justify-center rounded-lg px-5 text-sm font-semibold"
         >
           {isAuthenticated ? "Proceed to Checkout" : "Sign in to Checkout"}
         </Link>

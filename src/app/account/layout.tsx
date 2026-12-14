@@ -11,9 +11,12 @@ export const metadata: Metadata = {
 const navLinks = [
   { href: "/account", label: "Profile" },
   { href: "/account/addresses", label: "Addresses" },
+  { href: "/account/orders", label: "Orders" },
+  { href: "/account/wishlists", label: "Wishlists" },
+  { href: "/account/coins", label: "Coins & Plus" },
+  { href: "/account/notifications", label: "Notifications" },
   { href: "/account/security", label: "Security & MFA" },
   { href: "/account/privacy", label: "Privacy & DPDP" },
-  { href: "/account/orders", label: "Orders" },
   { href: "/account/support", label: "Support" },
 ];
 

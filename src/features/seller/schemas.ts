@@ -7,23 +7,26 @@ export const IFSC_REGEX = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
 export const sellerOnboardingSchema = z.object({
   legalName: z.string().trim().min(2, "Legal entity name is required").max(120),
-  displayName: z.string().trim().min(2, "Store display name is required").max(80),
+  displayName: z
+    .string()
+    .trim()
+    .min(2, "Store display name is required")
+    .max(80),
   slug: z
     .string()
     .trim()
     .toLowerCase()
-    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug may contain lowercase letters, numbers, and hyphens"),
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "Slug may contain lowercase letters, numbers, and hyphens",
+    ),
   gstin: z
     .string()
     .trim()
     .toUpperCase()
     .regex(GSTIN_REGEX, "Enter a valid 15-character GSTIN"),
   msmeNo: z.string().trim().max(40).optional().or(z.literal("")),
-  panMasked: z
-    .string()
-    .trim()
-    .min(5, "PAN reference required")
-    .max(20),
+  panMasked: z.string().trim().min(5, "PAN reference required").max(20),
   supportEmail: z.string().trim().email("Enter a valid support email"),
   supportWebsite: z.string().trim().url().optional().or(z.literal("")),
   accountHolder: z.string().trim().min(2, "Account holder name is required"),
@@ -35,11 +38,17 @@ export const sellerOnboardingSchema = z.object({
     .regex(IFSC_REGEX, "Enter a valid 11-character IFSC code"),
   pickupLabel: z.string().trim().min(2).default("Primary Warehouse"),
   contactName: z.string().trim().min(2),
-  phone: z.string().trim().regex(/^[6-9][0-9]{9}$/, "Valid 10-digit phone required"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[6-9][0-9]{9}$/, "Valid 10-digit phone required"),
   line1: z.string().trim().min(3),
   city: z.string().trim().min(2),
   stateCode: z.enum(INDIAN_STATE_CODES),
-  pincode: z.string().trim().regex(/^[1-9][0-9]{5}$/, "Valid 6-digit PIN required"),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^[1-9][0-9]{5}$/, "Valid 6-digit PIN required"),
 });
 
 export const createListingSchema = z
@@ -68,7 +77,11 @@ export const createListingSchema = z
       .refine((v) => [0, 500, 1200, 1800, 2800].includes(v), {
         message: "GST slab must be 0%, 5%, 12%, 18%, or 28%",
       }),
-    hsn: z.string().trim().min(4, "HSN code must be at least 4 characters").max(12),
+    hsn: z
+      .string()
+      .trim()
+      .min(4, "HSN code must be at least 4 characters")
+      .max(12),
     dispatchDays: z.coerce.number().int().min(0).max(30).default(2),
     initialStock: z.coerce.number().int().min(0).max(100000).default(0),
     locationId: z.string().uuid(),
@@ -80,7 +93,8 @@ export const createListingSchema = z
   .refine(
     (d) => d.countryOfOrigin === "IN" || Boolean(d.importerDetails?.trim()),
     {
-      message: "Importer details are mandatory when country of origin is not IN",
+      message:
+        "Importer details are mandatory when country of origin is not IN",
       path: ["importerDetails"],
     },
   );
@@ -98,7 +112,11 @@ export const csvListingRowSchema = z
       .int()
       .refine((v) => [0, 500, 1200, 1800, 2800].includes(v)),
     hsn: z.string().trim().min(4),
-    countryOfOrigin: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/),
+    countryOfOrigin: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{2}$/),
     importerDetails: z.string().trim().optional(),
     stock: z.coerce.number().int().min(0),
   })
@@ -121,7 +139,12 @@ export function parseCsvListings(csvText: string) {
   if (lines.length < 2) {
     return {
       rows: [],
-      errors: [{ row: 1, message: "CSV must include header row and at least one data row." }],
+      errors: [
+        {
+          row: 1,
+          message: "CSV must include header row and at least one data row.",
+        },
+      ],
     };
   }
 

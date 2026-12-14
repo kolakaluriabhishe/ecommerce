@@ -20,7 +20,7 @@ async function SellerProfileContent({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <Badge variant="success">Verified DesiCart Seller</Badge>
-            <h1 className="mt-2 text-2xl font-extrabold text-fg">
+            <h1 className="text-fg mt-2 text-2xl font-extrabold">
               {seller.display_name}
             </h1>
           </div>
@@ -30,21 +30,25 @@ async function SellerProfileContent({
           />
         </div>
 
-        <dl className="grid gap-3 border-t border-border pt-4 text-xs sm:grid-cols-2">
+        <dl className="border-border grid gap-3 border-t pt-4 text-xs sm:grid-cols-2">
           <div>
-            <dt className="font-semibold text-fg-muted">Seller ID</dt>
-            <dd className="font-mono text-fg">{seller.seller_id}</dd>
+            <dt className="text-fg-muted font-semibold">Seller ID</dt>
+            <dd className="text-fg font-mono">{seller.seller_id}</dd>
           </div>
           <div>
-            <dt className="font-semibold text-fg-muted">GSTIN</dt>
-            <dd className="font-mono text-fg">{seller.gstin ?? "Registered"}</dd>
+            <dt className="text-fg-muted font-semibold">GSTIN</dt>
+            <dd className="text-fg font-mono">
+              {seller.gstin ?? "Registered"}
+            </dd>
           </div>
           <div>
-            <dt className="font-semibold text-fg-muted">Support Email</dt>
-            <dd className="text-fg">{seller.support_email ?? "Via DesiCart Support"}</dd>
+            <dt className="text-fg-muted font-semibold">Support Email</dt>
+            <dd className="text-fg">
+              {seller.support_email ?? "Via DesiCart Support"}
+            </dd>
           </div>
           <div>
-            <dt className="font-semibold text-fg-muted">Website</dt>
+            <dt className="text-fg-muted font-semibold">Website</dt>
             <dd className="text-fg">{seller.support_website ?? "—"}</dd>
           </div>
         </dl>
@@ -59,7 +63,9 @@ export default function SellerStorefrontPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-4xl p-8">Loading seller...</div>}>
+    <Suspense
+      fallback={<div className="mx-auto max-w-4xl p-8">Loading seller...</div>}
+    >
       <SellerProfileContent params={params} />
     </Suspense>
   );

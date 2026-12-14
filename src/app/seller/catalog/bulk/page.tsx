@@ -23,7 +23,7 @@ async function BulkCsvContent() {
         action={
           <Link
             href="/seller/onboarding"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Go to Onboarding
           </Link>
@@ -53,7 +53,9 @@ async function BulkCsvContent() {
 
 export default function BulkCsvPage() {
   return (
-    <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-72 animate-pulse rounded-xl" />}
+    >
       <BulkCsvContent />
     </Suspense>
   );

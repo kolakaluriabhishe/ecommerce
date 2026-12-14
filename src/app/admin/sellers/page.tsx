@@ -27,18 +27,21 @@ async function AdminSellersContent() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-fg">Seller KYC &amp; Approvals</h1>
+      <h1 className="text-fg text-xl font-bold">Seller KYC &amp; Approvals</h1>
       {sellers.map((s) => (
         <Card key={s.id} className="space-y-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-fg">{s.display_name}</h2>
-              <p className="text-xs text-fg-muted">
-                {s.legal_name} • GSTIN: {s.gstin ?? "—"} • PAN: {s.pan_masked ?? "—"}
+              <h2 className="text-fg text-base font-bold">{s.display_name}</h2>
+              <p className="text-fg-muted text-xs">
+                {s.legal_name} • GSTIN: {s.gstin ?? "—"} • PAN:{" "}
+                {s.pan_masked ?? "—"}
               </p>
             </div>
             <div className="flex gap-2">
-              <Badge variant={s.kyc_status === "verified" ? "success" : "warning"}>
+              <Badge
+                variant={s.kyc_status === "verified" ? "success" : "warning"}
+              >
                 KYC: {s.kyc_status}
               </Badge>
               <Badge>{s.status}</Badge>
@@ -53,7 +56,9 @@ async function AdminSellersContent() {
 
 export default function AdminSellersPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <AdminSellersContent />
     </Suspense>
   );

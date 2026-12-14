@@ -23,7 +23,7 @@ async function NewListingContent() {
         action={
           <Link
             href="/seller/onboarding"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Go to Onboarding
           </Link>
@@ -34,7 +34,11 @@ async function NewListingContent() {
 
   const [{ data: categories }, { data: brands }, { data: locations }] =
     await Promise.all([
-      supabase.from("categories").select("*").eq("is_active", true).order("sort"),
+      supabase
+        .from("categories")
+        .select("*")
+        .eq("is_active", true)
+        .order("sort"),
       supabase.from("brands").select("*").eq("is_active", true).order("name"),
       supabase
         .from("pickup_locations")
@@ -55,7 +59,9 @@ async function NewListingContent() {
 
 export default function NewListingPage() {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-96 animate-pulse rounded-xl" />}
+    >
       <NewListingContent />
     </Suspense>
   );

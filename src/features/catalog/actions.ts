@@ -5,7 +5,10 @@ import { getClaimsContext } from "@/lib/auth/guards";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 
-const pincodeSchema = z.string().trim().regex(/^[1-9][0-9]{5}$/);
+const pincodeSchema = z
+  .string()
+  .trim()
+  .regex(/^[1-9][0-9]{5}$/);
 
 export interface PincodeCheckResult {
   ok: boolean;

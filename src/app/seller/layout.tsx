@@ -18,21 +18,26 @@ const sellerLinks = [
   { href: "/seller/orders", label: "Orders" },
   { href: "/seller/returns", label: "Returns" },
   { href: "/seller/settlements", label: "Settlements" },
+  { href: "/seller/ads", label: "Sponsored Ads" },
+  { href: "/seller/analytics", label: "Analytics" },
 ];
 
 async function SellerShell({ children }: { children: ReactNode }) {
   const ctx = await requirePageAuth("/seller");
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
-      <header className="border-b border-border bg-surface">
+    <div className="bg-bg flex min-h-screen flex-col">
+      <header className="border-border bg-surface border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <BrandMark href="/seller" subtitle="Seller Central" />
           <div className="flex items-center gap-3 text-xs">
-            <Link href="/" className="font-semibold text-primary hover:underline">
+            <Link
+              href="/"
+              className="text-primary font-semibold hover:underline"
+            >
               Storefront
             </Link>
-            <span className="hidden text-fg-muted sm:inline">{ctx.email}</span>
+            <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
           </div>
         </div>
       </header>
@@ -43,7 +48,7 @@ async function SellerShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-semibold text-fg hover:bg-surface-muted"
+                className="text-fg hover:bg-surface-muted inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-semibold"
               >
                 {item.label}
               </Link>
@@ -60,7 +65,7 @@ async function SellerShell({ children }: { children: ReactNode }) {
 
 export default function SellerLayout({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-bg p-8" />}>
+    <Suspense fallback={<div className="bg-bg min-h-screen p-8" />}>
       <SellerShell>{children}</SellerShell>
     </Suspense>
   );

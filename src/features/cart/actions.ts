@@ -146,10 +146,12 @@ export async function saveForLaterAction(listingId: string): Promise<void> {
   if (!ctx) return;
 
   const supabase = await createClient();
-  await supabase.from("saved_items").upsert(
-    { user_id: ctx.userId, listing_id: listingId },
-    { onConflict: "user_id,listing_id" },
-  );
+  await supabase
+    .from("saved_items")
+    .upsert(
+      { user_id: ctx.userId, listing_id: listingId },
+      { onConflict: "user_id,listing_id" },
+    );
   await updateServerCartQtyAction(listingId, 0);
   revalidatePath("/cart");
 }
@@ -173,7 +175,11 @@ export async function toggleWishlistAction(
   if (!wl) {
     const { data: created } = await supabase
       .from("wishlists")
-      .insert({ user_id: ctx.userId, name: "Saved Favorites", is_default: true })
+      .insert({
+        user_id: ctx.userId,
+        name: "Saved Favorites",
+        is_default: true,
+      })
       .select("id")
       .single();
     wl = created;

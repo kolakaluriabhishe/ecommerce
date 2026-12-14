@@ -3,10 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import {
-  MockPaymentProvider,
-  signMockPayment,
-} from "@/lib/payments/provider";
+import { MockPaymentProvider, signMockPayment } from "@/lib/payments/provider";
 
 describe("PaymentProvider HMAC verification", () => {
   it("verifies valid mock checkout signatures and rejects tampered signatures", () => {

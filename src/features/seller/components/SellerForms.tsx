@@ -24,16 +24,16 @@ const onboardingSteps = [
 
 export function OnboardingWizard() {
   const [step, setStep] = useState(0);
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
-    submitSellerOnboardingAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(submitSellerOnboardingAction, null);
 
   return (
     <Card className="space-y-6 p-6">
       <div className="space-y-2">
-        <h1 className="text-xl font-bold text-fg">Seller KYC Onboarding</h1>
-        <p className="text-xs text-fg-muted">
+        <h1 className="text-fg text-xl font-bold">Seller KYC Onboarding</h1>
+        <p className="text-fg-muted text-xs">
           Complete your business GSTIN, bank payout account, and pickup address.
         </p>
       </div>
@@ -43,19 +43,19 @@ export function OnboardingWizard() {
       <form action={action} className="space-y-5">
         <div className={step === 0 ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
           <div className="space-y-1.5">
-            <label htmlFor="s-legal" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-legal" className="text-fg text-xs font-semibold">
               Legal Business Name
             </label>
             <Input id="s-legal" name="legalName" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-disp" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-disp" className="text-fg text-xs font-semibold">
               Store Display Name
             </label>
             <Input id="s-disp" name="displayName" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-slug" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-slug" className="text-fg text-xs font-semibold">
               Store URL Slug
             </label>
             <Input
@@ -66,7 +66,7 @@ export function OnboardingWizard() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-gstin" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-gstin" className="text-fg text-xs font-semibold">
               15-char GSTIN
             </label>
             <Input
@@ -78,25 +78,25 @@ export function OnboardingWizard() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-pan" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-pan" className="text-fg text-xs font-semibold">
               PAN (masked e.g. ABCDE****F)
             </label>
             <Input id="s-pan" name="panMasked" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-msme" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-msme" className="text-fg text-xs font-semibold">
               MSME Udyam No (optional)
             </label>
             <Input id="s-msme" name="msmeNo" />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-email" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-email" className="text-fg text-xs font-semibold">
               Customer Support Email
             </label>
             <Input id="s-email" name="supportEmail" type="email" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-web" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-web" className="text-fg text-xs font-semibold">
               Support Website (optional)
             </label>
             <Input id="s-web" name="supportWebsite" type="url" />
@@ -105,19 +105,19 @@ export function OnboardingWizard() {
 
         <div className={step === 1 ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
           <div className="space-y-1.5 sm:col-span-2">
-            <label htmlFor="s-holder" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-holder" className="text-fg text-xs font-semibold">
               Bank Account Holder Name
             </label>
             <Input id="s-holder" name="accountHolder" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-acc" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-acc" className="text-fg text-xs font-semibold">
               Masked Account Number (e.g. XXXX5678)
             </label>
             <Input id="s-acc" name="accountNoMasked" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-ifsc" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-ifsc" className="text-fg text-xs font-semibold">
               IFSC Code
             </label>
             <Input
@@ -132,7 +132,7 @@ export function OnboardingWizard() {
 
         <div className={step === 2 ? "grid gap-4 sm:grid-cols-2" : "hidden"}>
           <div className="space-y-1.5">
-            <label htmlFor="s-plabel" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-plabel" className="text-fg text-xs font-semibold">
               Warehouse Label
             </label>
             <Input
@@ -143,13 +143,13 @@ export function OnboardingWizard() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-cname" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-cname" className="text-fg text-xs font-semibold">
               Pickup Contact Name
             </label>
             <Input id="s-cname" name="contactName" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-phone" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-phone" className="text-fg text-xs font-semibold">
               10-digit Mobile
             </label>
             <Input
@@ -161,27 +161,30 @@ export function OnboardingWizard() {
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-line1" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-line1" className="text-fg text-xs font-semibold">
               Street Address
             </label>
             <Input id="s-line1" name="line1" required />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="s-city" className="text-xs font-semibold text-fg">
+            <label htmlFor="s-city" className="text-fg text-xs font-semibold">
               City
             </label>
             <Input id="s-city" name="city" required />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="s-state" className="text-xs font-semibold text-fg">
+              <label
+                htmlFor="s-state"
+                className="text-fg text-xs font-semibold"
+              >
                 State
               </label>
               <select
                 id="s-state"
                 name="stateCode"
                 defaultValue="KA"
-                className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg"
+                className="border-border bg-surface text-fg flex h-10 w-full rounded-lg border px-3 py-2 text-sm"
               >
                 {INDIAN_STATE_CODES.map((c) => (
                   <option key={c} value={c}>
@@ -191,7 +194,7 @@ export function OnboardingWizard() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="s-pin" className="text-xs font-semibold text-fg">
+              <label htmlFor="s-pin" className="text-fg text-xs font-semibold">
                 PIN Code
               </label>
               <Input
@@ -251,31 +254,31 @@ export function NewListingForm({
   brands: Tables<"brands">[];
   locations: Tables<"pickup_locations">[];
 }) {
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
-    createListingAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(createListingAction, null);
 
   return (
     <Card className="space-y-5 p-6">
-      <h1 className="text-xl font-bold text-fg">Create Product Listing</h1>
+      <h1 className="text-fg text-xl font-bold">Create Product Listing</h1>
       <form action={action} className="grid gap-4 sm:grid-cols-2">
         <input type="hidden" name="sellerId" value={sellerId} />
         <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="l-title" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-title" className="text-fg text-xs font-semibold">
             Product Title
           </label>
           <Input id="l-title" name="title" required />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-cat" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-cat" className="text-fg text-xs font-semibold">
             Category
           </label>
           <select
             id="l-cat"
             name="categoryId"
             required
-            className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg"
+            className="border-border bg-surface text-fg flex h-10 w-full rounded-lg border px-3 py-2 text-sm"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -285,14 +288,14 @@ export function NewListingForm({
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-brand" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-brand" className="text-fg text-xs font-semibold">
             Brand
           </label>
           <select
             id="l-brand"
             name="brandId"
             required
-            className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg"
+            className="border-border bg-surface text-fg flex h-10 w-full rounded-lg border px-3 py-2 text-sm"
           >
             {brands.map((b) => (
               <option key={b.id} value={b.id}>
@@ -302,38 +305,44 @@ export function NewListingForm({
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-sku" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-sku" className="text-fg text-xs font-semibold">
             Seller SKU
           </label>
           <Input id="l-sku" name="sku" required />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-hsn" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-hsn" className="text-fg text-xs font-semibold">
             HSN Code
           </label>
           <Input id="l-hsn" name="hsn" required placeholder="62052000" />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-mrp" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-mrp" className="text-fg text-xs font-semibold">
             MRP (in paise, e.g. 199900 = ₹1,999)
           </label>
           <Input id="l-mrp" name="mrpPaise" type="number" min={100} required />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-price" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-price" className="text-fg text-xs font-semibold">
             Selling Price (in paise, GST-inclusive)
           </label>
-          <Input id="l-price" name="pricePaise" type="number" min={100} required />
+          <Input
+            id="l-price"
+            name="pricePaise"
+            type="number"
+            min={100}
+            required
+          />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-gst" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-gst" className="text-fg text-xs font-semibold">
             GST Slab
           </label>
           <select
             id="l-gst"
             name="gstRateBps"
             defaultValue="1800"
-            className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg"
+            className="border-border bg-surface text-fg flex h-10 w-full rounded-lg border px-3 py-2 text-sm"
           >
             <option value="0">0% Exempt</option>
             <option value="500">5% GST</option>
@@ -343,7 +352,7 @@ export function NewListingForm({
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-origin" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-origin" className="text-fg text-xs font-semibold">
             Country of Origin (ISO 2-letter)
           </label>
           <Input
@@ -355,20 +364,20 @@ export function NewListingForm({
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-imp" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-imp" className="text-fg text-xs font-semibold">
             Importer Details (required if non-IN)
           </label>
           <Input id="l-imp" name="importerDetails" />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-loc" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-loc" className="text-fg text-xs font-semibold">
             Pickup Warehouse
           </label>
           <select
             id="l-loc"
             name="locationId"
             required
-            className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg"
+            className="border-border bg-surface text-fg flex h-10 w-full rounded-lg border px-3 py-2 text-sm"
           >
             {locations.map((loc) => (
               <option key={loc.id} value={loc.id}>
@@ -378,7 +387,7 @@ export function NewListingForm({
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="l-stock" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-stock" className="text-fg text-xs font-semibold">
             Initial Stock Units
           </label>
           <Input
@@ -391,21 +400,21 @@ export function NewListingForm({
           />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="l-desc" className="text-xs font-semibold text-fg">
+          <label htmlFor="l-desc" className="text-fg text-xs font-semibold">
             Description
           </label>
           <textarea
             id="l-desc"
             name="description"
             rows={3}
-            className="w-full rounded-lg border border-border bg-surface p-3 text-sm text-fg"
+            className="border-border bg-surface text-fg w-full rounded-lg border p-3 text-sm"
           />
         </div>
 
         {state ? (
           <p
             role="status"
-            className={`sm:col-span-2 text-xs font-medium ${
+            className={`text-xs font-medium sm:col-span-2 ${
               state.ok ? "text-success" : "text-danger"
             }`}
           >
@@ -441,8 +450,8 @@ export function BulkCsvForm({
 
   return (
     <Card className="space-y-4 p-6">
-      <h1 className="text-xl font-bold text-fg">Bulk CSV Listing Upload</h1>
-      <p className="text-xs text-fg-muted">
+      <h1 className="text-fg text-xl font-bold">Bulk CSV Listing Upload</h1>
+      <p className="text-fg-muted text-xs">
         Paste or edit CSV rows below. Each row is validated with Zod and any
         rejected rows are reported with exact line numbers.
       </p>
@@ -451,7 +460,7 @@ export function BulkCsvForm({
         value={csv}
         onChange={(e) => setCsv(e.target.value)}
         aria-label="Bulk listings CSV content"
-        className="w-full rounded-lg border border-border bg-surface p-3 font-mono text-xs text-fg"
+        className="border-border bg-surface text-fg w-full rounded-lg border p-3 font-mono text-xs"
       />
       <Button
         disabled={busy}
@@ -475,7 +484,7 @@ export function BulkCsvForm({
             Created {report.createdCount} listing(s)
           </Badge>
           {report.errors.length > 0 ? (
-            <ul className="space-y-1 rounded-lg border border-danger/30 bg-danger/10 p-3 text-danger">
+            <ul className="border-danger/30 bg-danger/10 text-danger space-y-1 rounded-lg border p-3">
               {report.errors.map((err, idx) => (
                 <li key={`${err.row}-${idx}`}>
                   Row {err.row}: {err.message}
@@ -502,24 +511,24 @@ export function InventoryAdjustRow({
   reserved: number;
   lowStockAt: number;
 }) {
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
-    adjustInventoryAction,
-    null,
-  );
+  const [state, action, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(adjustInventoryAction, null);
 
   return (
     <form
       action={action}
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4"
+      className="border-border bg-surface flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
     >
       <input type="hidden" name="inventoryId" value={inventoryId} />
       <input type="hidden" name="reason" value="seller_manual_adjustment" />
       <div className="space-y-0.5">
-        <p className="font-mono text-sm font-bold text-fg">{sku}</p>
-        <p className="text-xs text-fg-muted">Reserved: {reserved}</p>
+        <p className="text-fg font-mono text-sm font-bold">{sku}</p>
+        <p className="text-fg-muted text-xs">Reserved: {reserved}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <label className="text-xs font-semibold text-fg">
+        <label className="text-fg text-xs font-semibold">
           On Hand
           <Input
             name="onHand"
@@ -529,7 +538,7 @@ export function InventoryAdjustRow({
             className="mt-1 w-24"
           />
         </label>
-        <label className="text-xs font-semibold text-fg">
+        <label className="text-fg text-xs font-semibold">
           Low Stock Alert
           <Input
             name="lowStockAt"

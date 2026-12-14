@@ -87,13 +87,15 @@ export async function submitSellerOnboardingAction(
     })
     .eq("seller_id", seller.id);
 
-  const { error: bankErr } = await supabase.from("seller_bank_accounts").insert({
-    seller_id: seller.id,
-    account_holder: d.accountHolder,
-    account_no_masked: d.accountNoMasked,
-    ifsc: d.ifsc,
-    is_primary: true,
-  });
+  const { error: bankErr } = await supabase
+    .from("seller_bank_accounts")
+    .insert({
+      seller_id: seller.id,
+      account_holder: d.accountHolder,
+      account_no_masked: d.accountNoMasked,
+      ifsc: d.ifsc,
+      is_primary: true,
+    });
 
   if (bankErr) {
     return { ok: false, message: bankErr.message };
@@ -176,7 +178,8 @@ export async function createListingAction(
     if (!d.categoryId || !d.brandId || !d.title) {
       return {
         ok: false,
-        message: "Category, brand, and product title are required for a new product.",
+        message:
+          "Category, brand, and product title are required for a new product.",
       };
     }
 
@@ -346,7 +349,10 @@ export async function bulkUploadListingsAction(
 }> {
   const ctx = await getClaimsContext();
   if (!ctx) {
-    return { createdCount: 0, errors: [{ row: 0, message: "Sign in required." }] };
+    return {
+      createdCount: 0,
+      errors: [{ row: 0, message: "Sign in required." }],
+    };
   }
 
   const parsed = parseCsvListings(csvText);
@@ -357,8 +363,16 @@ export async function bulkUploadListingsAction(
   for (let idx = 0; idx < parsed.rows.length; idx++) {
     const row = parsed.rows[idx];
     const [{ data: cat }, { data: brand }] = await Promise.all([
-      supabase.from("categories").select("id").eq("slug", row.categorySlug).maybeSingle(),
-      supabase.from("brands").select("id").eq("slug", row.brandSlug).maybeSingle(),
+      supabase
+        .from("categories")
+        .select("id")
+        .eq("slug", row.categorySlug)
+        .maybeSingle(),
+      supabase
+        .from("brands")
+        .select("id")
+        .eq("slug", row.brandSlug)
+        .maybeSingle(),
     ]);
 
     if (!cat || !brand) {
@@ -384,7 +398,10 @@ export async function bulkUploadListingsAction(
       .single();
 
     if (prodErr || !prod) {
-      errors.push({ row: idx + 2, message: prodErr?.message ?? "Product insert failed." });
+      errors.push({
+        row: idx + 2,
+        message: prodErr?.message ?? "Product insert failed.",
+      });
       continue;
     }
 
@@ -411,7 +428,10 @@ export async function bulkUploadListingsAction(
       .single();
 
     if (listErr || !listing) {
-      errors.push({ row: idx + 2, message: listErr?.message ?? "Listing insert failed." });
+      errors.push({
+        row: idx + 2,
+        message: listErr?.message ?? "Listing insert failed.",
+      });
       continue;
     }
 

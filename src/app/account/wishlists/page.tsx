@@ -39,7 +39,7 @@ async function WishlistsContent() {
         action={
           <Link
             href="/search"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-4 text-xs font-semibold"
           >
             Browse Products
           </Link>
@@ -50,12 +50,12 @@ async function WishlistsContent() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-fg">Saved Wishlists</h1>
+      <h1 className="text-fg text-xl font-bold">Saved Wishlists</h1>
       <div className="grid gap-3 sm:grid-cols-2">
         {listings.map((l) => (
           <Card key={l.id} className="flex items-center justify-between p-4">
-            <span className="font-mono text-xs font-bold text-fg">{l.sku}</span>
-            <span className="font-mono text-sm font-bold text-primary">
+            <span className="text-fg font-mono text-xs font-bold">{l.sku}</span>
+            <span className="text-primary font-mono text-sm font-bold">
               {formatPaise(l.price_paise)}
             </span>
           </Card>
@@ -67,7 +67,9 @@ async function WishlistsContent() {
 
 export default function WishlistsPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense
+      fallback={<div className="bg-surface h-64 animate-pulse rounded-xl" />}
+    >
       <WishlistsContent />
     </Suspense>
   );

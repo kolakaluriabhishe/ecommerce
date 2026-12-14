@@ -117,18 +117,18 @@ export function CheckoutClient({
         <div className="space-y-4">
           <Card className="space-y-3 p-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-fg">
+              <h2 className="text-fg text-base font-bold">
                 1. Delivery Address
               </h2>
               <Link
                 href="/account/addresses"
-                className="text-xs font-semibold text-primary hover:underline"
+                className="text-primary text-xs font-semibold hover:underline"
               >
                 Manage Addresses
               </Link>
             </div>
             {addresses.length === 0 ? (
-              <p className="text-xs text-danger">
+              <p className="text-danger text-xs">
                 No saved addresses.{" "}
                 <Link href="/account/addresses" className="underline">
                   Add a delivery address
@@ -140,14 +140,14 @@ export function CheckoutClient({
                 {addresses.map((addr) => (
                   <label
                     key={addr.id}
-                    className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-xs"
+                    className="border-border flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-xs"
                   >
                     <input
                       type="radio"
                       name="address"
                       checked={selectedAddressId === addr.id}
                       onChange={() => setSelectedAddressId(addr.id)}
-                      className="mt-0.5 accent-primary"
+                      className="accent-primary mt-0.5"
                     />
                     <span>
                       <strong className="text-fg">{addr.name}</strong> —{" "}
@@ -161,7 +161,7 @@ export function CheckoutClient({
           </Card>
 
           <Card className="space-y-3 p-5">
-            <h2 className="text-base font-bold text-fg">2. Payment Method</h2>
+            <h2 className="text-fg text-base font-bold">2. Payment Method</h2>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {(["upi", "card", "netbanking", "cod"] as const).map((m) => (
                 <button
@@ -190,11 +190,11 @@ export function CheckoutClient({
           </Card>
 
           {pendingOrder ? (
-            <Card className="space-y-3 border-primary/40 p-5">
-              <h2 className="text-base font-bold text-fg">
+            <Card className="border-primary/40 space-y-3 p-5">
+              <h2 className="text-fg text-base font-bold">
                 Complete Online Payment — Order {pendingOrder.orderNo}
               </h2>
-              <p className="text-xs text-fg-muted">
+              <p className="text-fg-muted text-xs">
                 Stock is reserved for 15 minutes. Complete test verification or
                 simulate a failure and retry safely using the same idempotency
                 key.
@@ -225,18 +225,18 @@ export function CheckoutClient({
           ) : null}
 
           {error ? (
-            <p role="alert" className="text-xs font-semibold text-danger">
+            <p role="alert" className="text-danger text-xs font-semibold">
               {error}
             </p>
           ) : null}
         </div>
 
         <Card className="h-fit space-y-4 p-5">
-          <h2 className="text-lg font-bold text-fg">Checkout Total</h2>
-          <p className="font-mono text-2xl font-extrabold text-fg">
+          <h2 className="text-fg text-lg font-bold">Checkout Total</h2>
+          <p className="text-fg font-mono text-2xl font-extrabold">
             {formatPaise(initialGrandTotalPaise)}
           </p>
-          <p className="text-xs text-fg-muted">
+          <p className="text-fg-muted text-xs">
             Final price, GST breakup, and delivery fee are calculated
             authoritatively on the server upon order placement.
           </p>

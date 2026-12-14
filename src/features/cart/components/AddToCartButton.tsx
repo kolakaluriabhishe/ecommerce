@@ -75,7 +75,7 @@ export function AddToCartButton({
         </Button>
       </div>
       {message ? (
-        <p role="status" className="text-xs font-medium text-accent">
+        <p role="status" className="text-accent text-xs font-medium">
           {message}
         </p>
       ) : null}

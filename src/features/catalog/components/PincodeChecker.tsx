@@ -22,9 +22,9 @@ export function PincodeChecker() {
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-border bg-surface-muted/40 p-4">
-      <div className="flex items-center gap-1.5 text-xs font-bold text-fg">
-        <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+    <div className="border-border bg-surface-muted/40 space-y-2 rounded-xl border p-4">
+      <div className="text-fg flex items-center gap-1.5 text-xs font-bold">
+        <MapPin className="text-primary h-4 w-4" aria-hidden="true" />
         <span>Check Delivery &amp; COD by PIN Code</span>
       </div>
       <div className="flex gap-2">

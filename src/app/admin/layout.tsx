@@ -34,13 +34,13 @@ async function AdminShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
-      <header className="border-b border-border bg-surface">
+    <div className="bg-bg flex min-h-screen flex-col">
+      <header className="border-border bg-surface border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <BrandMark href="/admin" subtitle="Admin Console (MFA)" />
           <div className="flex items-center gap-2 text-xs">
             <Badge variant="success">aal2 Verified</Badge>
-            <span className="hidden text-fg-muted sm:inline">{ctx.email}</span>
+            <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
           </div>
         </div>
       </header>
@@ -51,7 +51,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-semibold text-fg hover:bg-surface-muted"
+                className="text-fg hover:bg-surface-muted inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-semibold"
               >
                 {item.label}
               </Link>
@@ -68,7 +68,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-bg p-8" />}>
+    <Suspense fallback={<div className="bg-bg min-h-screen p-8" />}>
       <AdminShell>{children}</AdminShell>
     </Suspense>
   );

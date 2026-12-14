@@ -16,11 +16,7 @@ async function CheckoutContent() {
       .select("*")
       .eq("user_id", ctx.userId)
       .order("is_default", { ascending: false }),
-    supabase
-      .from("carts")
-      .select("id")
-      .eq("user_id", ctx.userId)
-      .maybeSingle(),
+    supabase.from("carts").select("id").eq("user_id", ctx.userId).maybeSingle(),
   ]);
 
   const { data: cartItems } = cart
@@ -38,7 +34,7 @@ async function CheckoutContent() {
         action={
           <Link
             href="/search"
-            className="inline-flex h-10 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg"
+            className="bg-primary text-primary-fg inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
           >
             Browse Products
           </Link>
@@ -63,8 +59,10 @@ async function CheckoutContent() {
 export default function CheckoutPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-      <h1 className="text-2xl font-bold text-fg">Checkout</h1>
-      <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-surface" />}>
+      <h1 className="text-fg text-2xl font-bold">Checkout</h1>
+      <Suspense
+        fallback={<div className="bg-surface h-72 animate-pulse rounded-xl" />}
+      >
         <CheckoutContent />
       </Suspense>
     </div>

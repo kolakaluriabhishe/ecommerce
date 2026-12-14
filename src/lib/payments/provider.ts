@@ -43,7 +43,9 @@ const MOCK_SECRET = "desicart_mock_payment_secret";
 export class MockPaymentProvider implements PaymentProvider {
   readonly name = "mock" as const;
 
-  async createOrder(input: CreateGatewayOrderInput): Promise<GatewayOrderResult> {
+  async createOrder(
+    input: CreateGatewayOrderInput,
+  ): Promise<GatewayOrderResult> {
     return {
       provider: "mock",
       providerOrderId: `mock_order_${input.orderNo}`,
@@ -93,7 +95,9 @@ export class RazorpayPaymentProvider implements PaymentProvider {
     private readonly webhookSecret: string,
   ) {}
 
-  async createOrder(input: CreateGatewayOrderInput): Promise<GatewayOrderResult> {
+  async createOrder(
+    input: CreateGatewayOrderInput,
+  ): Promise<GatewayOrderResult> {
     const auth = Buffer.from(`${this.keyId}:${this.keySecret}`).toString(
       "base64",
     );
