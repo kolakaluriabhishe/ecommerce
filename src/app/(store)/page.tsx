@@ -1,13 +1,10 @@
-import {
-  ArrowRight,
-  ReceiptText,
-  ShieldCheck,
-  Store,
-  Truck,
-} from "lucide-react";
+import { ArrowRight, ReceiptText, ShieldCheck, Store, Truck } from "lucide-react";
 import Link from "next/link";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { ProductCard } from "@/components/shared/ProductCard";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { getCachedHomeCatalog } from "@/features/catalog/queries";
 
 const platformPillars = [
   {
@@ -36,10 +33,22 @@ const platformPillars = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  let categories: { id: string; name: string; slug: string }[] = [];
+  let featuredProducts: Awaited<ReturnType<typeof getCachedHomeCatalog>>["featuredProducts"] = [];
+
+  try {
+    const data = await getCachedHomeCatalog();
+    categories = data.categories;
+    featuredProducts = data.featuredProducts;
+  } catch {
+    categories = [];
+    featuredProducts = [];
+  }
+
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8">
-      <section className="border-border bg-secondary text-secondary-fg relative overflow-hidden rounded-2xl border p-6 sm:p-10">
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-secondary p-6 text-secondary-fg sm:p-10">
         <div className="max-w-2xl space-y-4">
           <Badge variant="primary" className="bg-primary text-primary-fg">
             Made for India
@@ -54,7 +63,7 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/search"
-              className="bg-primary text-primary-fg hover:bg-primary-hover inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-fg hover:bg-primary-hover"
             >
               <span>Browse Marketplace</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -69,14 +78,84 @@ export default function HomePage() {
         </div>
       </section>
 
+      {categories.length > 0 ? (
+        <section aria-labelledby="categories-heading" className="space-y-4">
+          <h2 id="categories-heading" className="text-xl font-bold text-fg">
+            Shop by Category
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/c/${cat.slug}`}
+                className="flex min-h-16 flex-col items-center justify-center rounded-xl border border-border bg-surface p-3 text-center text-xs font-semibold text-fg transition-colors hover:border-primary hover:text-primary"
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="featured-heading" className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 id="featured-heading" className="text-xl font-bold text-fg">
+            Featured Marketplace Picks
+          </h2>
+          <Link
+            href="/search"
+            className="inline-flex min-h-7 items-center px-1 text-xs font-semibold text-primary hover:underline"
+          >
+            View All
+          </Link>
+        </div>
+
+        {featuredProducts.length === 0 ? (
+          <EmptyState
+            title="Catalogue is ready for sellers"
+            description="Run the seed script or approve seller listings in Admin to showcase live products here."
+            action={
+              <Link
+                href="/seller/onboarding"
+                className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-fg"
+              >
+                Onboard a Seller
+              </Link>
+            }
+          />
+        ) : (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {featuredProducts.map((item) => (
+              <ProductCard
+                key={item.product_id}
+                product={{
+                  id: item.product_id,
+                  slug: item.slug,
+                  title: item.title,
+                  brandName: item.brand_name,
+                  imageUrl: item.image_path,
+                  pricePaise: item.price_paise,
+                  mrpPaise: item.mrp_paise,
+                  lowest30DayPaise: item.lowest_30d_paise,
+                  ratingAvg: Number(item.rating_avg),
+                  ratingCount: item.rating_count,
+                  countryOfOrigin: item.country_of_origin,
+                  inStock: item.available_stock > 0,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
       <section aria-labelledby="pillars-heading" className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 id="pillars-heading" className="text-fg text-xl font-bold">
+          <h2 id="pillars-heading" className="text-xl font-bold text-fg">
             Built on Trust &amp; Transparency
           </h2>
           <Link
             href="/api/health"
-            className="text-primary inline-flex min-h-7 items-center px-1 text-xs font-semibold hover:underline"
+            className="inline-flex min-h-7 items-center px-1 text-xs font-semibold text-primary hover:underline"
           >
             System Health
           </Link>
@@ -87,11 +166,11 @@ export default function HomePage() {
             const Icon = pillar.icon;
             return (
               <Card key={pillar.title} className="space-y-2.5 p-5">
-                <div className="bg-primary/12 text-primary flex h-10 w-10 items-center justify-center rounded-lg">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/12 text-primary">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-fg text-sm font-bold">{pillar.title}</h3>
-                <p className="text-fg-muted text-xs leading-relaxed">
+                <h3 className="text-sm font-bold text-fg">{pillar.title}</h3>
+                <p className="text-xs leading-relaxed text-fg-muted">
                   {pillar.description}
                 </p>
               </Card>

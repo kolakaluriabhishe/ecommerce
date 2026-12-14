@@ -342,6 +342,277 @@ export type Database = {
         effective_to: string | null;
         created_at: string;
       }>;
+      serviceable_pincodes: TableDef<{
+        id: string;
+        pincode: string;
+        city: string;
+        state_code: string;
+        is_serviceable: boolean;
+        cod_available: boolean;
+        delivery_days_min: number;
+        delivery_days_max: number;
+        created_at: string;
+        updated_at: string;
+      }>;
+      shipping_rates: TableDef<{
+        id: string;
+        name: string;
+        min_order_paise: number;
+        max_order_paise: number | null;
+        fee_paise: number;
+        gst_rate_bps: number;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      recently_viewed: TableDef<{
+        id: string;
+        user_id: string;
+        product_id: string;
+        viewed_at: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      stock_alerts: TableDef<{
+        id: string;
+        user_id: string;
+        listing_id: string;
+        is_active: boolean;
+        notified_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      price_alerts: TableDef<{
+        id: string;
+        user_id: string;
+        listing_id: string;
+        target_price_paise: number;
+        is_active: boolean;
+        notified_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      search_logs: TableDef<{
+        id: string;
+        user_id: string | null;
+        query: string;
+        results_count: number;
+        created_at: string;
+      }>;
+      carts: TableDef<{
+        id: string;
+        user_id: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      cart_items: TableDef<{
+        id: string;
+        cart_id: string;
+        listing_id: string;
+        qty: number;
+        created_at: string;
+        updated_at: string;
+      }>;
+      saved_items: TableDef<{
+        id: string;
+        user_id: string;
+        listing_id: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      wishlists: TableDef<{
+        id: string;
+        user_id: string;
+        name: string;
+        is_default: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      wishlist_items: TableDef<{
+        id: string;
+        wishlist_id: string;
+        listing_id: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      coupons: TableDef<{
+        id: string;
+        code: string;
+        title: string;
+        type: string;
+        value: number;
+        min_order_paise: number;
+        max_discount_paise: number | null;
+        funded_by: string;
+        seller_id: string | null;
+        scope: string;
+        scope_id: string | null;
+        usage_limit: number | null;
+        per_user_limit: number;
+        starts_at: string;
+        ends_at: string;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      coupon_redemptions: TableDef<{
+        id: string;
+        coupon_id: string;
+        user_id: string;
+        order_id: string | null;
+        discount_paise: number;
+        created_at: string;
+      }>;
+      bank_offers: TableDef<{
+        id: string;
+        bank_name: string;
+        payment_method: string;
+        discount_bps: number;
+        min_order_paise: number;
+        max_discount_paise: number;
+        starts_at: string;
+        ends_at: string;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      sale_events: TableDef<{
+        id: string;
+        name: string;
+        slug: string;
+        starts_at: string;
+        ends_at: string;
+        is_active: boolean;
+        created_at: string;
+        updated_at: string;
+      }>;
+      sale_event_listings: TableDef<{
+        id: string;
+        sale_event_id: string;
+        listing_id: string;
+        sale_price_paise: number;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      order_item_transitions: TableDef<{
+        from_status: string;
+        to_status: string;
+        allowed_roles: AppRole[];
+        requires_reason: boolean;
+      }>;
+      orders: TableDef<{
+        id: string;
+        order_no: string;
+        user_id: string;
+        address_snapshot: Json;
+        status: string;
+        mrp_total_paise: number;
+        seller_discount_paise: number;
+        coupon_discount_paise: number;
+        coin_discount_paise: number;
+        delivery_fee_paise: number;
+        tax_total_paise: number;
+        grand_total_paise: number;
+        payment_method: string;
+        coupon_code: string | null;
+        idempotency_key: string;
+        placed_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      shipments: TableDef<{
+        id: string;
+        order_id: string;
+        seller_id: string;
+        pickup_location_id: string | null;
+        courier: string | null;
+        awb: string | null;
+        label_path: string | null;
+        manifest_id: string | null;
+        status: string;
+        promised_at: string | null;
+        delivered_at: string | null;
+        delivery_otp_hash: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      order_items: TableDef<{
+        id: string;
+        order_id: string;
+        shipment_id: string;
+        listing_id: string;
+        seller_id: string;
+        snapshot: Json;
+        qty: number;
+        mrp_paise: number;
+        unit_price_paise: number;
+        seller_discount_paise: number;
+        coupon_discount_paise: number;
+        coin_discount_paise: number;
+        taxable_paise: number;
+        cgst_paise: number;
+        sgst_paise: number;
+        igst_paise: number;
+        total_paise: number;
+        status: string;
+        return_window_ends_at: string | null;
+        created_at: string;
+        updated_at: string;
+      }>;
+      order_events: TableDef<{
+        id: string;
+        order_id: string;
+        shipment_id: string | null;
+        order_item_id: string | null;
+        from_status: string | null;
+        to_status: string;
+        actor_id: string | null;
+        actor_role: string | null;
+        reason: string | null;
+        metadata: Json;
+        created_at: string;
+      }>;
+      stock_reservations: TableDef<{
+        id: string;
+        order_id: string;
+        listing_id: string;
+        inventory_id: string;
+        qty: number;
+        expires_at: string;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      payments: TableDef<{
+        id: string;
+        order_id: string;
+        provider: string;
+        provider_order_id: string | null;
+        provider_payment_id: string | null;
+        amount_paise: number;
+        status: string;
+        created_at: string;
+        updated_at: string;
+      }>;
+      payment_events: TableDef<{
+        id: string;
+        provider: string;
+        provider_event_id: string;
+        event_type: string;
+        payload: Json;
+        processed_at: string;
+      }>;
+      invoices: TableDef<{
+        id: string;
+        order_id: string;
+        shipment_id: string;
+        invoice_no: string;
+        storage_path: string;
+        issued_at: string;
+        created_at: string;
+        updated_at: string;
+      }>;
     };
     Views: Record<string, never>;
     Functions: {
@@ -362,6 +633,70 @@ export type Database = {
           p_reason?: string | null;
         };
         Returns: undefined;
+      };
+      search_products: {
+        Args: {
+          p_query?: string | null;
+          p_category_slug?: string | null;
+          p_brand_slug?: string | null;
+          p_min_price_paise?: number | null;
+          p_max_price_paise?: number | null;
+          p_min_rating?: number | null;
+          p_origin?: string | null;
+          p_in_stock_only?: boolean;
+          p_sort?: string;
+          p_limit?: number;
+          p_offset?: number;
+        };
+        Returns: {
+          product_id: string;
+          slug: string;
+          title: string;
+          brand_name: string;
+          category_slug: string;
+          country_of_origin: string;
+          rating_avg: number;
+          rating_count: number;
+          listing_id: string;
+          price_paise: number;
+          mrp_paise: number;
+          lowest_30d_paise: number;
+          available_stock: number;
+          image_path: string | null;
+          total_count: number;
+        }[];
+      };
+      merge_guest_cart: {
+        Args: { p_items: Json };
+        Returns: undefined;
+      };
+      quote_cart: {
+        Args: {
+          p_items: Json;
+          p_pincode?: string | null;
+          p_coupon_code?: string | null;
+        };
+        Returns: Json;
+      };
+      place_order: {
+        Args: {
+          p_address_id: string;
+          p_payment_method: string;
+          p_coupon_code?: string | null;
+          p_idempotency_key?: string | null;
+        };
+        Returns: Json;
+      };
+      confirm_payment: {
+        Args: {
+          p_provider: string;
+          p_provider_order_id: string;
+          p_provider_payment_id: string;
+          p_provider_event_id: string;
+          p_amount_paise: number;
+          p_payload?: Json;
+        };
+        Returns: Json;
       };
     };
     Enums: {

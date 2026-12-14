@@ -28,7 +28,9 @@ export default function StoreLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <StoreFooter />
-      <MobileBottomNav />
+      <Suspense fallback={null}>
+        <MobileBottomNav />
+      </Suspense>
     </div>
   );
 }
