@@ -21,7 +21,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/search"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Browse Catalogue
               </Link>
@@ -29,7 +29,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/pages/ranking-factors"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Search Ranking Factors
               </Link>
@@ -37,7 +37,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/pages/dark-pattern-audit"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Dark-Pattern Self-Audit
               </Link>
@@ -53,7 +53,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/seller"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Seller Panel
               </Link>
@@ -61,7 +61,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/account/orders"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Track Orders
               </Link>
@@ -69,7 +69,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/account/support"
-                className="inline-flex min-h-7 items-center hover:text-primary"
+                className="hover:text-primary inline-flex min-h-7 items-center"
               >
                 Support &amp; Grievances
               </Link>
