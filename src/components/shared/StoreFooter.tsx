@@ -17,16 +17,19 @@ export function StoreFooter() {
           <h2 className="text-fg font-bold tracking-wider uppercase">
             Shop &amp; Trust
           </h2>
-          <ul className="text-fg-muted space-y-1.5">
+          <ul className="text-fg-muted space-y-1">
             <li>
-              <Link href="/search" className="hover:text-primary">
+              <Link
+                href="/search"
+                className="inline-flex min-h-7 items-center hover:text-primary"
+              >
                 Browse Catalogue
               </Link>
             </li>
             <li>
               <Link
                 href="/pages/ranking-factors"
-                className="hover:text-primary"
+                className="inline-flex min-h-7 items-center hover:text-primary"
               >
                 Search Ranking Factors
               </Link>
@@ -34,7 +37,7 @@ export function StoreFooter() {
             <li>
               <Link
                 href="/pages/dark-pattern-audit"
-                className="hover:text-primary"
+                className="inline-flex min-h-7 items-center hover:text-primary"
               >
                 Dark-Pattern Self-Audit
               </Link>
@@ -46,19 +49,28 @@ export function StoreFooter() {
           <h2 className="text-fg font-bold tracking-wider uppercase">
             Portals
           </h2>
-          <ul className="text-fg-muted space-y-1.5">
+          <ul className="text-fg-muted space-y-1">
             <li>
-              <Link href="/seller" className="hover:text-primary">
+              <Link
+                href="/seller"
+                className="inline-flex min-h-7 items-center hover:text-primary"
+              >
                 Seller Panel
               </Link>
             </li>
             <li>
-              <Link href="/account/orders" className="hover:text-primary">
+              <Link
+                href="/account/orders"
+                className="inline-flex min-h-7 items-center hover:text-primary"
+              >
                 Track Orders
               </Link>
             </li>
             <li>
-              <Link href="/account/support" className="hover:text-primary">
+              <Link
+                href="/account/support"
+                className="inline-flex min-h-7 items-center hover:text-primary"
+              >
                 Support &amp; Grievances
               </Link>
             </li>

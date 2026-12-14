@@ -51,7 +51,8 @@ export function StoreHeader({ userEmail }: { userEmail?: string | null }) {
           </Link>
           <Link
             href={userEmail ? "/account" : "/login"}
-            className="text-fg hover:bg-surface-muted inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold sm:px-3"
+            aria-label={userEmail ? "Account" : "Sign in"}
+            className="text-fg hover:bg-surface-muted inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold sm:px-3"
           >
             <User className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">

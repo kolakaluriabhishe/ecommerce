@@ -76,7 +76,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/api/health"
-            className="text-primary text-xs font-semibold hover:underline"
+            className="text-primary inline-flex min-h-7 items-center px-1 text-xs font-semibold hover:underline"
           >
             System Health
           </Link>
