@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { BrandMark } from "@/components/shared/BrandMark";
-import { requirePageAuth } from "@/lib/auth/guards";
+import { getClaimsContext } from "@/lib/auth/guards";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -22,9 +24,13 @@ const sellerLinks = [
   { href: "/seller/analytics", label: "Analytics" },
 ];
 
-async function SellerShell({ children }: { children: ReactNode }) {
-  const ctx = await requirePageAuth("/seller");
+async function SellerHeaderEmail() {
+  const ctx = await getClaimsContext();
+  if (!ctx?.email) return null;
+  return <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>;
+}
 
+export default function SellerLayout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-bg flex min-h-screen flex-col">
       <header className="border-border bg-surface border-b">
@@ -33,11 +39,13 @@ async function SellerShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3 text-xs">
             <Link
               href="/"
-              className="text-primary font-semibold hover:underline"
+              className="text-primary inline-flex min-h-8 items-center font-semibold hover:underline"
             >
               Storefront
             </Link>
-            <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
+            <Suspense fallback={null}>
+              <SellerHeaderEmail />
+            </Suspense>
           </div>
         </div>
       </header>
@@ -60,13 +68,5 @@ async function SellerShell({ children }: { children: ReactNode }) {
         </main>
       </div>
     </div>
-  );
-}
-
-export default function SellerLayout({ children }: { children: ReactNode }) {
-  return (
-    <Suspense fallback={<div className="bg-bg min-h-screen p-8" />}>
-      <SellerShell>{children}</SellerShell>
-    </Suspense>
   );
 }

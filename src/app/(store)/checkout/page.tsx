@@ -6,6 +6,8 @@ import { CheckoutClient } from "@/features/checkout/components/CheckoutClient";
 import { requirePageAuth } from "@/lib/auth/guards";
 import { createClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 async function CheckoutContent() {
   const ctx = await requirePageAuth("/checkout");
   const supabase = await createClient();

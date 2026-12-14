@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { BrandMark } from "@/components/shared/BrandMark";
-import { requirePageAuth } from "@/lib/auth/guards";
+import { getClaimsContext } from "@/lib/auth/guards";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -20,25 +22,34 @@ const navLinks = [
   { href: "/account/support", label: "Support" },
 ];
 
-async function AccountShell({ children }: { children: ReactNode }) {
-  const ctx = await requirePageAuth("/account");
+async function AccountHeaderControls() {
+  const ctx = await getClaimsContext();
+  return (
+    <div className="flex items-center gap-3 text-xs">
+      {ctx?.email ? (
+        <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
+      ) : null}
+      <form action="/auth/signout" method="post">
+        <button
+          type="submit"
+          className="border-border text-fg hover:bg-surface-muted min-h-9 rounded-lg border px-3 font-semibold"
+        >
+          Sign out
+        </button>
+      </form>
+    </div>
+  );
+}
 
+export default function AccountLayout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-bg flex min-h-screen flex-col">
       <header className="border-border bg-surface border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <BrandMark subtitle="My Account" />
-          <div className="flex items-center gap-3 text-xs">
-            <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
-            <form action="/auth/signout" method="post">
-              <button
-                type="submit"
-                className="border-border text-fg hover:bg-surface-muted min-h-9 rounded-lg border px-3 font-semibold"
-              >
-                Sign out
-              </button>
-            </form>
-          </div>
+          <Suspense fallback={null}>
+            <AccountHeaderControls />
+          </Suspense>
         </div>
       </header>
 
@@ -61,13 +72,5 @@ async function AccountShell({ children }: { children: ReactNode }) {
         </main>
       </div>
     </div>
-  );
-}
-
-export default function AccountLayout({ children }: { children: ReactNode }) {
-  return (
-    <Suspense fallback={<div className="bg-bg min-h-screen p-8" />}>
-      <AccountShell>{children}</AccountShell>
-    </Suspense>
   );
 }

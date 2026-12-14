@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { Badge } from "@/components/ui/badge";
-import { requireAdminPage } from "@/lib/auth/guards";
+import { getClaimsContext } from "@/lib/auth/guards";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -21,27 +23,29 @@ const adminLinks = [
   { href: "/admin/settings", label: "Settings & Audit Logs" },
 ];
 
-async function AdminShell({ children }: { children: ReactNode }) {
-  const ctx = await requireAdminPage(
-    [
-      "super_admin",
-      "admin_catalog",
-      "admin_finance",
-      "admin_marketing",
-      "admin_support",
-    ],
-    "/admin",
+async function AdminHeaderStatus() {
+  const ctx = await getClaimsContext();
+  return (
+    <div className="flex items-center gap-2 text-xs">
+      <Badge variant={ctx?.aal === "aal2" ? "success" : "warning"}>
+        {ctx?.aal === "aal2" ? "aal2 Verified" : "MFA Check"}
+      </Badge>
+      {ctx?.email ? (
+        <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
+      ) : null}
+    </div>
   );
+}
 
+export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-bg flex min-h-screen flex-col">
       <header className="border-border bg-surface border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <BrandMark href="/admin" subtitle="Admin Console (MFA)" />
-          <div className="flex items-center gap-2 text-xs">
-            <Badge variant="success">aal2 Verified</Badge>
-            <span className="text-fg-muted hidden sm:inline">{ctx.email}</span>
-          </div>
+          <Suspense fallback={null}>
+            <AdminHeaderStatus />
+          </Suspense>
         </div>
       </header>
       <div className="mx-auto grid w-full max-w-7xl flex-1 gap-6 px-4 py-6 md:grid-cols-[230px_1fr]">
@@ -63,13 +67,5 @@ async function AdminShell({ children }: { children: ReactNode }) {
         </main>
       </div>
     </div>
-  );
-}
-
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  return (
-    <Suspense fallback={<div className="bg-bg min-h-screen p-8" />}>
-      <AdminShell>{children}</AdminShell>
-    </Suspense>
   );
 }

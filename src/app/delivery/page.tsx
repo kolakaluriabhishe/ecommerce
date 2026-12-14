@@ -9,6 +9,8 @@ import { requireDbRoles, requirePageAuth } from "@/lib/auth/guards";
 import { formatPaise } from "@/lib/money";
 import { createClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
